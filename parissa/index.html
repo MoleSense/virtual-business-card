@@ -46,6 +46,16 @@
   a.btn:active { transform: scale(.97); }
   a.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   @media (max-width: 360px) { nav { padding: 0; } }
+  /* The background is drawn for a phone, tall and narrow. On a wide screen,
+     cover would zoom into its dark middle and lose the light: there it stands
+     at full height behind the card, fading at its sides into its own dark. */
+  @media (min-aspect-ratio: 3/4) {
+    html { background: #100b18; }
+    body::before { left: 50%; width: calc(100lvh * 1170 / 2532); transform: translateX(-50%);
+                   background-color: transparent;
+                   -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+                   mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent); }
+  }
 </style></head>
 <body><main>
   
